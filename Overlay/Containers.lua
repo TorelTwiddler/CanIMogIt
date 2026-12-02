@@ -137,8 +137,12 @@ end
 
 local function UpdateBank()
     local cimiFrame
-    for i=1, CanIMogIt.NUM_BANK_ITEMS do
-        local frame = bankFramePanel:FindItemButtonByContainerSlotID(i)
+    
+    local bankTabID = bankFramePanel:GetSelectedTabID()
+    local bankTabSlots = bankFramePanel:GetNumSlotsForSelectedTab()
+
+    for i=1, bankTabSlots do
+        local frame = bankFramePanel:FindItemButtonByBankTabAndContainerSlotID(bankTabID, i)
         if frame then
             cimiFrame = frame.CanIMogItOverlay
             if not cimiFrame then
