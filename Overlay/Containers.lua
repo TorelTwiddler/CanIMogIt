@@ -141,6 +141,7 @@ end
 local function UpdateBank()
     local cimiFrame
     -- Default bank tab # is 6, every bag is treated as a different tab (max. 8 bags)
+    -- Need to hardcode this for Forever since the actual bank tab API does not return proper values in this game version
     for currentBankTab = 6, 14 do
         for i = 1, maximumTotalSlotsPerPage do
             local frame = bankFramePanel:FindItemButtonByBankTabAndContainerSlotID(currentBankTab, i)
