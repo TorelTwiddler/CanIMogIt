@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: Can I Mog It?
 ## IconTexture: Interface\Addons\CanIMogIt\Icons\KNOWN
 ## Author: RoseTwiddler/TorelTwiddler, Ami Yuy, gewoonnico
