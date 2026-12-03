@@ -52,6 +52,32 @@ function CIMI_UpdateMerchantFrame()
     for _, button in ipairs(buttons) do
         MerchantFrame_CIMIUpdateIcon(button.CanIMogItOverlay)
     end
+    -- EllesmereUI's vendor views (Expand Merchant UI, Show As List, search
+    -- and sort) draw on their own tiles: have them call back on the next frame.
+    if EllesmereUI and EllesmereUI.RefreshMerchantItems then
+        EllesmereUI.RefreshMerchantItems()
+    end
+end
+
+
+-- EllesmereUI's vendor tiles and rows are built from MerchantItemTemplate and
+-- carry the same .link and .Name as Blizzard's, so the update functions above
+-- work on them unchanged. The tiles are reused for other items, so this runs
+-- for every shown item on every fill.
+local function EllesmereUIMerchantItem(itemButton, index, tile, icon, isBuyback)
+    local overlay = itemButton.CanIMogItOverlay
+    if not overlay then
+        overlay = CIMI_AddToFrame(itemButton, MerchantFrame_CIMIUpdateIcon)
+        if not overlay then return end
+    end
+    -- In Show As List the button spans the whole row: sit on the item's icon.
+    overlay:ClearAllPoints()
+    overlay:SetAllPoints(icon)
+    if isBuyback then
+        MerchantFrame_CIMIUpdateBuybackIcon(overlay)
+    else
+        MerchantFrame_CIMIUpdateIcon(overlay)
+    end
 end
 
 function CIMI_UpdateBuybackFrame()
@@ -98,6 +124,12 @@ local function HookOverlayMerchant(event)
     end
     if _G["MerchantFrameTab2"] then
         _G["MerchantFrameTab2"]:HookScript("OnClick", CIMI_UpdateBuybackFrame)
+    end
+
+    -- EllesmereUI's own vendor tiles (exists only while its Blizzard Skins+
+    -- module is loaded).
+    if EllesmereUI and EllesmereUI.RegisterMerchantItemCallback then
+        EllesmereUI.RegisterMerchantItemCallback("CanIMogIt", EllesmereUIMerchantItem)
     end
 end
 
