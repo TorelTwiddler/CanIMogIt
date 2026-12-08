@@ -42,7 +42,7 @@ function CIMI_SetIcon(frame, updateIconFunc, text, unmodifiedText)
     if text == nil then
         -- nil means not all data was available to get the text. Try again later.
         frame.CIMIIconTexture:SetShown(false)
-        frame:SetScript("OnUpdate", CIMIOnUpdateFuncMaker(updateIconFunc));
+        frame:SetScript("OnUpdate", updateIconFunc and CIMIOnUpdateFuncMaker(updateIconFunc) or nil);
     elseif text == "" then
         -- An empty string means that the text shouldn't be displayed.
         frame.CIMIIconTexture:SetShown(false)
@@ -89,7 +89,7 @@ function CIMI_AddToFrame(parentFrame, updateIconFunc, frameSuffix, overrideIconL
         local iconLocation = overrideIconLocation or (CanIMogItOptions and CanIMogItOptions["iconLocation"]) or "TOPLEFT"
         frame.CIMIIconTexture:SetPoint(unpack(CanIMogIt.ICON_LOCATIONS[iconLocation]))
         frame.timeSinceCIMIIconCheck = 0
-        frame:SetScript("OnUpdate", CIMIOnUpdateFuncMaker(updateIconFunc))
+        frame:SetScript("OnUpdate", updateIconFunc and CIMIOnUpdateFuncMaker(updateIconFunc) or nil)
         return frame
     end
 end
