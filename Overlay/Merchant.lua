@@ -1,4 +1,4 @@
--- Overlay for vendors.
+-- Adds an overlay to vendors
 
 
 -- Cached merchant item button frames
@@ -80,29 +80,12 @@ local function HookOverlayMerchant(event)
         end
     end
 
-    -- Add hook for clicking on the next or previous buttons in the
-    -- merchant frames (since there is no event).
-    if _G["MerchantNextPageButton"] then
-        _G["MerchantNextPageButton"]:HookScript("OnClick", CIMI_UpdateMerchantFrame)
-    end
-    if _G["MerchantPrevPageButton"] then
-        _G["MerchantPrevPageButton"]:HookScript("OnClick", CIMI_UpdateMerchantFrame)
-    end
-    if _G["MerchantFrame"] then
-        _G["MerchantFrame"]:HookScript("OnMouseWheel", CIMI_UpdateMerchantFrame)
-    end
-    
-    -- Add hook for clicking on the Merchant/Buyback tabs
-    if _G["MerchantFrameTab1"] then
-        _G["MerchantFrameTab1"]:HookScript("OnClick", CIMI_UpdateMerchantFrame)
-    end
-    if _G["MerchantFrameTab2"] then
-        _G["MerchantFrameTab2"]:HookScript("OnClick", CIMI_UpdateBuybackFrame)
-    end
+    -- Add hooks for when merchant/buyback info gets changed (opening merchant, changing pages, swapping to buyback menu, changing filters, ...)
+    hooksecurefunc("MerchantFrame_UpdateMerchantInfo", CIMI_UpdateMerchantFrame)
+    hooksecurefunc("MerchantFrame_UpdateBuybackInfo", CIMI_UpdateBuybackFrame)
 end
 
 CanIMogIt.eventFrame:AddSmartEvent(HookOverlayMerchant, {"PLAYER_LOGIN"})
-CanIMogIt.eventFrame:AddSmartEvent(CIMI_UpdateMerchantFrame, {"MERCHANT_SHOW"})
 
 ------------------------
 -- Event functions    --
