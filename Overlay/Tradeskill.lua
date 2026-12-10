@@ -66,5 +66,6 @@ local function TradeSkillEvents(event, addonName)
 end
 
 CanIMogIt.eventFrame:AddSmartEvent(TradeSkillEvents, {"ADDON_LOADED"})
+CanIMogIt.eventFrame:AddSmartEvent(CIMI_UpdateTradeSkillIcons, {"TRADE_SKILL_LIST_UPDATE"})
 
 CanIMogIt:RegisterMessage("OptionUpdate", TradeSkillEvents)
