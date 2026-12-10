@@ -71,7 +71,8 @@ local function HookOverlayMerchant(event)
 
     -- Add hook for the button frames and cache those buttons locally
     if not next(buttons) then
-        for i=1,MERCHANT_ITEMS_PER_PAGE do
+        -- BUYBACK_ITEMS_PER_PAGE is 12, while MERCHANT_ITEMS_PER_PAGE is 10. Iterating over this makes sure we have all the right buttons, since they use the same ones
+        for i=1,BUYBACK_ITEMS_PER_PAGE do
             local frame = _G["MerchantItem"..i.."ItemButton"]
             if frame then
                 buttons[i] = frame
