@@ -53,7 +53,9 @@ local function LoadEUI()
     local function HookEUIMerchantCallback(event)
         if event ~= "PLAYER_LOGIN" then return end
 
-        EllesmereUI.RegisterMerchantItemCallback("CanIMogIt", EUI_MerchantFrame_CIMIUpdateIcon)
+        if EllesmereUI and EllesmereUI.RegisterMerchantItemCallback then
+            EllesmereUI.RegisterMerchantItemCallback("CanIMogIt", EUI_MerchantFrame_CIMIUpdateIcon)
+        end
     end
 
     CanIMogIt.eventFrame:AddSmartEvent(HookEUIMerchantCallback, {"PLAYER_LOGIN"})
