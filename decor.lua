@@ -10,7 +10,7 @@ end
 
 function CanIMogIt:PlayerOwnsDecor(itemLink)
     local catalogEntryInfo = C_HousingCatalog.GetCatalogEntryInfoByItem(itemLink)
-    if catalogEntryInfo and catalogEntryInfo.quantity > 0 or catalogEntryInfo.numPlaced > 0 then
+    if catalogEntryInfo and catalogEntryInfo.totalNumStored > 0 or catalogEntryInfo.totalNumPlaced > 0 or catalogEntryInfo.remainingRedeemable > 0 then
         return true
     end
     return false

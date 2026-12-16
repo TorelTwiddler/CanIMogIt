@@ -168,7 +168,11 @@ local function printDebug(tooltip, itemLink, tooltipData)
     if isDecorItem ~= nil then
         addDoubleLine(tooltip, "IsDecorItem:", tostring(isDecorItem))
         if isDecorItem then
+            local catalogEntryInfo = C_HousingCatalog.GetCatalogEntryInfoByItem(itemLink)
             addDoubleLine(tooltip, "PlayersOwnsDecor:", tostring(CanIMogIt:PlayerOwnsDecor(itemLink)))
+            addDoubleLine(tooltip, "BLIZZ totalNumStored:", tostring(catalogEntryInfo.totalNumStored))
+            addDoubleLine(tooltip, "BLIZZ totalNumPlaced:", tostring(catalogEntryInfo.totalNumPlaced))
+            addDoubleLine(tooltip, "BLIZZ remainingRedeemable:", tostring(catalogEntryInfo.remainingRedeemable))
         end
     end
 
